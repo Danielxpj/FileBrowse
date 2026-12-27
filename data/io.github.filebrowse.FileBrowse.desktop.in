@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FileBrowse
+Comment=Save and open file dialog
+Comment[es]=Diálogo para guardar y abrir archivos
+Exec=@BIN@ --open
+Icon=system-file-manager
+NoDisplay=true

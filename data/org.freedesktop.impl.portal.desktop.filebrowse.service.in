@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.filebrowse
+Exec=@BIN@ --portal
+SystemdService=filebrowse-portal.service
