@@ -1,59 +1,67 @@
 # FileBrowse
 
-Un diálogo **Guardar como / Abrir** mejor para Linux, escrito en Rust (GTK 4 + libadwaita).
-Se instala como *backend* de `xdg-desktop-portal`, así que lo usan los navegadores y
-cualquier app que pida archivos por el portal. No usa Nautilus ni ningún otro gestor de archivos.
+**English** · [Español](README.es.md)
 
-## Qué hace
+A better **Save as / Open** dialog for Linux, written in Rust (GTK 4 + libadwaita).
+It installs as an `xdg-desktop-portal` backend, so browsers and any app that asks for files
+through the portal use it. It does not depend on Nautilus or any other file manager.
 
-- **Ruta como texto siempre arriba.** Escribe o pega: `/ruta`, `~/ruta`, `$VAR/ruta`,
-  `file://…`, entre comillas o con espacios escapados. Al pegar una carpeta va directo a ella;
-  al pegar una ruta con archivo, va a la carpeta y rellena el nombre. `Tab` completa.
-  Si la carpeta no existe, ofrece crearla.
-- **Miniaturas** de imágenes, vídeo, PDF, SVG y documentos, con motor propio y la caché
-  estándar compartida (`~/.cache/thumbnails`). Cinco tamaños (`Ctrl` + rueda) y vista de lista.
-- **Nunca sobrescribe por accidente.** Si el nombre existe, muestra el archivo actual y ofrece
-  *Conservar ambos* (por defecto) o *Reemplazar*, sin ventanas extra.
-- **Barra lateral** con carpetas personales, fijadas, recientes y unidades.
-- **Búsqueda** aquí y en subcarpetas, sin distinguir tildes: basta con empezar a escribir.
-- Crear, renombrar y enviar a la papelera; arrastrar una carpeta al diálogo para ir a ella;
-  espacio libre en disco; filtros y opciones que pida la app.
-- Interfaz en español o inglés según el sistema (`FILEBROWSE_LANG=es` para forzarlo).
+![Save as dialog with thumbnails and a name conflict](docs/save-en.png)
 
-## Instalar
+## Features
+
+- **The path is always editable text at the top.** Type or paste `/path`, `~/path`, `$VAR/path`,
+  `file://…`, quoted or with escaped spaces. Pasting a folder goes straight to it; pasting a
+  file path goes to its folder and fills in the name. `Tab` completes. If the folder does not
+  exist, it offers to create it.
+- **Thumbnails** for images, video, PDF, SVG and documents, with its own engine and the standard
+  shared cache (`~/.cache/thumbnails`). Five sizes (`Ctrl` + wheel), plus a list view.
+- **Never overwrites by accident.** If the name is taken, it shows the existing file and offers
+  *Keep both* (the default) or *Replace*, with no extra windows.
+- **Sidebar** with personal folders, pinned folders, recent folders and drives.
+- **Search** here and in subfolders, ignoring accents: just start typing.
+- Create, rename and move to trash; drop a folder on the dialog to go there; free disk space;
+  filters and extra options requested by the app.
+- English or Spanish interface, following the system (`FILEBROWSE_LANG=es` or `en` to force it).
+
+![Completion while typing a path](docs/path-en.png)
+
+## Install
 
 ```sh
-./install.sh              # para tu usuario, sin root
-./install.sh --firefox    # además activa el portal en Firefox
-systemctl --user restart filebrowse-portal.service xdg-desktop-portal.service   # o cierra sesión y vuelve a entrar
+./install.sh              # for your user, no root needed
+./install.sh --firefox    # also turns the portal on in Firefox
+systemctl --user restart filebrowse-portal.service xdg-desktop-portal.service   # or log out and in
 ```
 
-Requiere Rust, GTK ≥ 4.14 y libadwaita ≥ 1.7. Opcionales: `bubblewrap` (aísla los generadores
-de miniaturas) y generadores como `ffmpegthumbnailer`. Chromium, Chrome, Brave y las apps Flatpak
-funcionan sin más; Firefox necesita `widget.use-xdg-desktop-portal.file-picker = 1`.
+Requires Rust, GTK ≥ 4.14 and libadwaita ≥ 1.7. Optional: `bubblewrap` (sandboxes the
+thumbnailers) and thumbnailers such as `ffmpegthumbnailer`. Chromium-based browsers and Flatpak
+apps use the portal by default; Firefox needs `widget.use-xdg-desktop-portal.file-picker = 1`.
 
-`./uninstall.sh` lo quita y restaura la configuración anterior del portal.
+`./uninstall.sh` removes it and restores the previous portal configuration.
 
-## Atajos
+So far it has been tested on GNOME (Wayland) with Chromium.
 
-| Tecla | Acción |
+## Shortcuts
+
+| Key | Action |
 |---|---|
-| `Ctrl+L`, `/`, `~` | Escribir una ruta |
-| `Ctrl+V` sobre los archivos | Ir a la ruta copiada |
-| `Ctrl+F` o escribir sobre los archivos | Buscar |
-| `Alt+↑` / `Alt+←` / `Alt+→` | Subir / atrás / adelante |
-| `Ctrl+1` / `Ctrl+2` | Miniaturas / lista |
-| `Ctrl++` / `Ctrl+-` | Tamaño de miniatura |
-| `Ctrl+Mayús+N` / `F2` / `Supr` | Carpeta nueva / renombrar / papelera |
-| `Ctrl+D` / `Ctrl+H` | Fijar carpeta / ver ocultos |
+| `Ctrl+L`, `/`, `~` | Type a path |
+| `Ctrl+V` over the files | Go to the copied path |
+| `Ctrl+F` or typing over the files | Search |
+| `Alt+↑` / `Alt+←` / `Alt+→` | Up / back / forward |
+| `Ctrl+1` / `Ctrl+2` | Thumbnails / list |
+| `Ctrl++` / `Ctrl+-` | Thumbnail size |
+| `Ctrl+Shift+N` / `F2` / `Delete` | New folder / rename / trash |
+| `Ctrl+D` / `Ctrl+H` | Pin folder / show hidden files |
 
-## Desde la terminal
+## From the terminal
 
 ```sh
-ruta=$(filebrowse --save informe.pdf --folder ~/Documents)
+path=$(filebrowse --save report.pdf --folder ~/Documents)
 filebrowse --open --multiple --filter '*.png'
 ```
 
-## Licencia
+## License
 
 [MIT](LICENSE)
